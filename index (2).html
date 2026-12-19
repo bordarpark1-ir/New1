@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Border Park</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Vazirmatn,Tahoma,Arial,sans-serif;background:#414141;color:#171717}
+body{min-height:100vh}
+.header{height:57px;background:#414141;color:#fff;display:flex;align-items:center;justify-content:flex-end;padding-right:28px;position:relative;font-size:22px;font-weight:800}
+.home{position:absolute;left:18px;top:14px;width:28px;height:28px;color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center}
+.home svg{width:27px;height:27px;fill:#fff}
+.card{width:380px;max-width:calc(100% - 24px);margin:14px auto 30px;background:#fff;border-radius:17px;padding:14px 18px 12px;box-shadow:0 3px 10px #0002}
+#publicPage{width:min(825px,calc(100% - 24px));max-width:calc(100% - 24px);margin-left:auto;margin-right:auto}
+.field{min-height:49px;border:1px solid #d8d8d8;border-radius:11px;margin-bottom:8px;padding:6px 12px;background:#fff}
+.label{font-size:12px;color:#888;margin-bottom:2px;line-height:16px}
+.value{font-size:17px;font-weight:800;color:#111;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.green{color:#11923e}.blue{color:#1677d2}
+.qr-section{margin-top:2px;border:1px solid #cbdcf5;border-radius:14px;background:#eef5ff;padding:10px;display:flex;gap:12px;align-items:center;direction:ltr}
+.qr-preview{width:112px;height:112px;background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:2px solid #1477ed;flex:none}
+.qr-preview img{width:104px;height:104px;object-fit:contain}
+.qr-info{direction:rtl;text-align:right;flex:1;min-width:0}
+.qr-title{font-size:16px;font-weight:800;color:#0757b9;margin-bottom:5px}
+.qr-help{font-size:11px;line-height:18px;color:#6d7a8c;margin-bottom:8px}
+.qr-btn{border:0;border-radius:9px;background:#1677ed;color:#fff;font-family:inherit;font-weight:800;padding:9px 12px;cursor:pointer;width:100%;font-size:12px}
+.hidden{display:none!important}
+.adminTitle{font-size:18px;font-weight:bold;text-align:center;margin-bottom:12px}
+.adminTop{display:flex;gap:8px;margin-bottom:12px}
+.btn{border:0;border-radius:10px;padding:11px 13px;font-family:inherit;cursor:pointer;font-weight:bold}
+.primary{background:#1677d2;color:white}.dark{background:#333;color:white}.danger{background:#c62828;color:white}.light{background:#eee;color:#333}
+input{width:100%;height:44px;border:1px solid #d8d8d8;border-radius:10px;padding:0 10px;font-family:inherit;font-size:14px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.formgrid .full{grid-column:1/-1}
+#adminPage{overflow-x:auto}#adminPage table{min-width:620px}table{width:100%;border-collapse:collapse;font-size:12px;margin-top:12px;background:#fff}th,td{border:1px solid #ddd;padding:7px;text-align:center}th{background:#eee}
+.msg{text-align:center;padding:10px;font-size:13px;white-space:pre-wrap;word-break:break-word}
+.loginTitle{font-size:18px;font-weight:bold;text-align:center;margin-bottom:14px}.loginBox input{margin-bottom:8px}
+.modal{position:fixed;inset:0;background:#0009;display:flex;align-items:center;justify-content:center;padding:15px;z-index:10}
+.modalbox{background:#fff;border-radius:16px;padding:18px;width:360px;max-width:100%;text-align:center}
+.qrbox{display:flex;align-items:center;justify-content:center;background:#fff}.qrbox img{width:260px;height:260px;object-fit:contain;border-radius:8px}
+@media(max-width:420px){.card{padding-left:18px;padding-right:18px}.qr-section{gap:8px}.qr-preview{width:98px;height:98px}.qr-preview img{width:92px;height:92px}.qr-title{font-size:15px}}
+
+@media(max-width: 900px){
+  .header{padding-right:20px;font-size:20px}
+  #publicPage{width:calc(100% - 20px);max-width:825px}
+}
+@media(max-width: 600px){
+  .header{height:54px;padding-right:16px;font-size:18px}
+  .home{left:14px;top:12px;width:27px;height:27px}
+  .home svg{width:25px;height:25px}
+  #publicPage{width:calc(100% - 16px);max-width:none;margin-top:10px;padding:12px 10px 10px}
+  .field{min-height:47px;padding:5px 10px;margin-bottom:7px}
+  .label{font-size:11px;line-height:15px}
+  .value{font-size:16px;line-height:21px}
+}
+@media(max-width: 380px){
+  .header{padding-right:12px;font-size:17px}
+  #publicPage{width:calc(100% - 12px);padding-left:9px;padding-right:9px}
+  .field{padding-left:9px;padding-right:9px}
+  .value{font-size:15px}
+}
+</style>
+</head>
+<body>
+<header class="header">
+<a class="home" href="./" aria-label="خانه">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 10v10a1 1 0 0 0 1 1h6v-6h4v6h6a1 1 0 0 0 1-1V10l-9-7z"/></svg>
+</a>
+<span id="headerTitle">استعلام نوبت</span>
+</header>
+
+<div id="publicPage" class="card"></div>
+
+<div id="adminPage" class="card hidden">
+  <div id="loginBox">
+    <div class="loginTitle">ورود به پنل مدیریت</div>
+    <div class="loginBox">
+      <input id="email" type="email" placeholder="ایمیل">
+      <input id="password" type="password" placeholder="رمز عبور">
+      <button class="btn primary" style="width:100%" onclick="login()">ورود</button>
+      <div id="loginMsg" class="msg"></div>
+    </div>
+  </div>
+  <div id="panelBox" class="hidden">
+    <div class="adminTitle">پنل مدیریت نوبت</div>
+    <div class="adminTop">
+      <button class="btn primary" onclick="saveTurn()">ذخیره نوبت</button>
+      <button class="btn light" onclick="clearForm()">پاک کردن</button>
+      <button class="btn dark" onclick="logout()">خروج</button>
+    </div>
+    <input type="hidden" id="editId">
+    <div class="formgrid">
+      <div><input id="serial" placeholder="سریال نوبت"></div><div><input id="border_name" placeholder="نام مرز"></div>
+      <div><input id="queue_type" placeholder="نوع صف"></div><div><input id="plate_number" placeholder="شماره پلاک"></div>
+      <div><input id="appointment_type" placeholder="نوع نوبت"></div><div><input id="received_at" placeholder="زمان دریافت نوبت"></div>
+      <div><input id="status" placeholder="وضعیت"></div><div><input id="terminal" placeholder="تیر پارک"></div>
+      <div><input id="service_number" placeholder="شماره سرویس"></div><div><input id="entered_terminal_at" placeholder="زمان ورود به تیر پارک"></div>
+      <div><input id="called_at" placeholder="زمان فراخوان"></div><div><input id="exited_terminal_at" placeholder="زمان خروج از تیر پارک"></div>
+      <div class="full"><input id="allowed_customs_at" placeholder="زمان مجاز ورود به گمرک"></div>
+    </div>
+    <div id="adminMsg" class="msg"></div>
+    <table><thead><tr><th>سریال</th><th>مرز</th><th>پلاک</th><th>وضعیت</th><th>QR</th><th>عملیات</th></tr></thead><tbody id="rows"></tbody></table>
+  </div>
+</div>
+
+<div id="modal" class="modal hidden" onclick="if(event.target===this)closeQR()">
+ <div class="modalbox"><div id="qrTitle" style="font-weight:bold;margin-bottom:10px"></div><div class="qrbox"><img id="qrImg" alt="QR"></div>
+ <div style="margin-top:12px;display:flex;gap:8px;justify-content:center"><button class="btn primary" onclick="downloadQR()">دانلود QR</button><button class="btn light" onclick="closeQR()">بستن</button></div></div>
+</div>
+
+
+<style>
+.header{position:relative;justify-content:center;padding-right:0}
+#headerTitle{position:absolute;right:20px;left:auto;top:50%;transform:translateY(-50%);margin:0}
+@media(max-width:600px){
+  #headerTitle{right:16px;font-size:18px}
+}
+</style>
+<script>
+const SUPABASE_URL="https://xqmbghjxgzvynipaqrgo.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_bwLq8VEnvRSE9xTTvYwdfQ_4aA3XXP1";
+const fields=["serial","border_name","queue_type","plate_number","appointment_type","received_at","status","terminal","service_number","entered_terminal_at","called_at","exited_terminal_at","allowed_customs_at"];
+let accessToken=sessionStorage.getItem("bp_access")||"", refreshToken=sessionStorage.getItem("bp_refresh")||"", qrCode="", qrUrl="", qrIndex=0;
+function esc(v){return String(v??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;",'\'':"&#39;"}[m]))}
+function field(label,value,cls=""){return `<div class="field"><div class="label">${label}</div><div class="value ${cls}">${esc(value)}</div></div>`}
+function authHeaders(){return {"apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+accessToken,"Content-Type":"application/json"}}
+async function refreshSession(){
+ if(!refreshToken) return false;
+ const r=await fetch(SUPABASE_URL+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:anonHeaders(),body:JSON.stringify({refresh_token:refreshToken})});
+ const d=await r.json().catch(()=>({}));
+ if(!r.ok||!d.access_token){accessToken="";refreshToken="";sessionStorage.removeItem("bp_access");sessionStorage.removeItem("bp_refresh");return false;}
+ accessToken=d.access_token;refreshToken=d.refresh_token||refreshToken;
+ sessionStorage.setItem("bp_access",accessToken);sessionStorage.setItem("bp_refresh",refreshToken);
+ return true;
+}
+async function authenticatedFetch(url,options={}){
+ let r=await fetch(url,{...options,headers:{...authHeaders(),...(options.headers||{})}});
+ if(r.status===401 && await refreshSession()) r=await fetch(url,{...options,headers:{...authHeaders(),...(options.headers||{})}});
+ return r;
+}
+function anonHeaders(){return {"apikey":SUPABASE_ANON_KEY,"Content-Type":"application/json"}}
+async function getByCode(code){const r=await fetch(SUPABASE_URL+"/rest/v1/turns?code=eq."+encodeURIComponent(code)+"&select=*",{headers:anonHeaders()});if(!r.ok)throw Error(await r.text());const a=await r.json();return a[0]||null}
+function qrSources(url){return ["https://quickchart.io/qr?size=600&margin=2&text="+encodeURIComponent(url),"https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=10&data="+encodeURIComponent(url)]}
+function setQrImage(el,url){const sources=qrSources(url);qrIndex=0;el.onerror=()=>{qrIndex++;if(qrIndex<sources.length){el.src=sources[qrIndex]}else{el.alt="QR در این شبکه قابل دریافت نیست"}};el.src=sources[0]}
+function renderPublic(r){const p=document.getElementById("publicPage");if(!r){p.innerHTML=field("وضعیت","نوبت مورد نظر پیدا نشد.");return}
+ p.innerHTML=field("سریال نوبت",r.serial,"green")+field("نام مرز",r.border_name)+field("نوع صف",r.queue_type)+field("شماره پلاک",r.plate_number)+field("نوع نوبت",r.appointment_type)+field("زمان دریافت نوبت",r.received_at)+field("وضعیت",r.status)+field("تیر پارک",r.terminal)+field("شماره سرویس",r.service_number)+field("زمان ورود به تیر پارک",r.entered_terminal_at)+field("زمان فراخوان",r.called_at)+field("زمان خروج از تیر پارک",r.exited_terminal_at)+field("زمان مجاز ورود به گمرک",r.allowed_customs_at);
+}
+function routeCode(){const path=decodeURIComponent(location.pathname).replace(/\/+$/,'');const m=path.match(/\/turn-inquiry\/([^\/]+)\/Fa$/i);if(m)return m[1];return new URLSearchParams(location.search).get("code")}
+function appointmentUrl(code){return new URL("?code="+encodeURIComponent(code),new URL("./",location.href)).toString()}
+async function loadPublic(){const code=routeCode();if(!code){document.getElementById("publicPage").innerHTML=field("راهنما","برای مشاهده نوبت، کد نوبت در QR قرار دارد.");return}try{renderPublic(await getByCode(code))}catch(e){renderPublic(null)}}
+function downloadFromUrl(url,name){fetch(url,{mode:"cors"}).then(r=>{if(!r.ok)throw Error();return r.blob()}).then(b=>{const a=document.createElement("a");const u=URL.createObjectURL(b);a.href=u;a.download=name+".png";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}).catch(()=>window.open(url,"_blank"))}
+async function login(){const msg=document.getElementById("loginMsg");msg.textContent="در حال ورود...";try{const r=await fetch(SUPABASE_URL+"/auth/v1/token?grant_type=password",{method:"POST",headers:anonHeaders(),body:JSON.stringify({email:document.getElementById("email").value.trim(),password:document.getElementById("password").value})});const d=await r.json();if(!r.ok)throw Error(d.msg||d.error_description||"ایمیل یا رمز عبور نادرست است");accessToken=d.access_token;refreshToken=d.refresh_token||"";sessionStorage.setItem("bp_access",accessToken);sessionStorage.setItem("bp_refresh",refreshToken);document.getElementById("loginBox").classList.add("hidden");document.getElementById("panelBox").classList.remove("hidden");loadAdmin()}catch(e){msg.textContent="خطا: "+e.message}}
+function logout(){accessToken="";refreshToken="";sessionStorage.removeItem("bp_access");sessionStorage.removeItem("bp_refresh");document.getElementById("panelBox").classList.add("hidden");document.getElementById("loginBox").classList.remove("hidden")}
+function val(id){return document.getElementById(id).value.trim()} function setVal(id,v){document.getElementById(id).value=v??""}
+function clearForm(){document.getElementById("editId").value="";fields.forEach(x=>setVal(x,""));document.getElementById("adminMsg").textContent=""}
+async function saveTurn(){const msg=document.getElementById("adminMsg");msg.textContent="در حال ذخیره...";const obj={};fields.forEach(x=>obj[x]=val(x));if(!obj.serial){msg.textContent="خطا: سریال نوبت را وارد کنید";return}try{const id=val("editId");if(!id)obj.code="FN"+obj.serial.replace(/[^A-Za-z0-9_-]/g,"");const url=id?SUPABASE_URL+"/rest/v1/turns?id=eq."+encodeURIComponent(id):SUPABASE_URL+"/rest/v1/turns";const r=await authenticatedFetch(url,{method:id?"PATCH":"POST",headers:{"Prefer":"return=minimal"},body:JSON.stringify(obj)});if(r.status===401){logout();throw Error("نشست ورود منقضی شده است. دوباره وارد شوید.")}if(!r.ok)throw Error(await r.text());msg.textContent="ذخیره شد";clearForm();loadAdmin()}catch(e){msg.textContent="خطا: "+e.message}}
+async function loadAdmin(){const r=await authenticatedFetch(SUPABASE_URL+"/rest/v1/turns?select=*&order=created_at.desc");if(r.status===401){logout();return}if(!r.ok){document.getElementById("adminMsg").textContent="خطا در دریافت اطلاعات: "+await r.text();return}const data=await r.json();const rows=document.getElementById("rows");rows.innerHTML=data.map(x=>`<tr><td>${esc(x.serial)}</td><td>${esc(x.border_name)}</td><td>${esc(x.plate_number)}</td><td>${esc(x.status)}</td><td><button type="button" class="btn primary qrOpenBtn">QR</button></td><td><button type="button" class="btn light editBtn">ویرایش</button> <button type="button" class="btn danger deleteBtn">حذف</button></td></tr>`).join("");rows.querySelectorAll("tr").forEach((tr,i)=>{const x=data[i];tr.querySelector(".qrOpenBtn").addEventListener("click",()=>showQR(x.code||x.serial||""));tr.querySelector(".editBtn").addEventListener("click",()=>editTurn(x));tr.querySelector(".deleteBtn").addEventListener("click",()=>deleteTurn(x.id||""));})}
+function editTurn(r){document.getElementById("editId").value=r.id||"";fields.forEach(x=>setVal(x,r[x]));scrollTo({top:0,behavior:"smooth"})}
+async function deleteTurn(id){if(!confirm("این نوبت حذف شود؟"))return;const r=await authenticatedFetch(SUPABASE_URL+"/rest/v1/turns?id=eq."+encodeURIComponent(id),{method:"DELETE"});if(!r.ok)alert("خطا: "+await r.text());else loadAdmin()}
+function showQR(code){if(!code){alert("برای این نوبت کد QR وجود ندارد.");return}qrCode=code;qrUrl=appointmentUrl(code);document.getElementById("qrTitle").textContent=code;document.getElementById("qrImg").removeAttribute("src");document.getElementById("modal").classList.remove("hidden");setQrImage(document.getElementById("qrImg"),qrUrl)}
+function closeQR(){document.getElementById("modal").classList.add("hidden")}
+function downloadQR(){const src=document.getElementById("qrImg")?.src;if(src)downloadFromUrl(src,qrCode||"QR")}
+async function start(){
+ const params=new URLSearchParams(location.search);
+ const admin=params.get("admin")==="1" || location.hash==="#admin";
+ if(!admin){loadPublic();return;}
+ document.getElementById("publicPage").classList.add("hidden");
+ document.getElementById("adminPage").classList.remove("hidden");
+ document.getElementById("headerTitle").textContent="مدیریت نوبت";
+ if(accessToken && (await refreshSession() || accessToken)){
+   document.getElementById("loginBox").classList.add("hidden");
+   document.getElementById("panelBox").classList.remove("hidden");
+   await loadAdmin();
+ } else {
+   document.getElementById("loginBox").classList.remove("hidden");
+   document.getElementById("panelBox").classList.add("hidden");
+ }
+}
+start();
+</script>
+</body>
+</html>
